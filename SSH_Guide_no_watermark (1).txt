@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote Login & SSH Setup Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">SSH<span>Guide</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#ssh">What is SSH?</a>
+            <a href="#setup">Setup</a>
+            <a href="#commands">Commands</a>
+            <a href="#security">Security</a>
+        </nav>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="badge">TRL 3 • EXPERIMENTAL PROOF OF CONCEPT</div>
+
+            <h1>
+                Remote Login &
+                <span>SSH Setup Guide</span>
+            </h1>
+
+            <p>
+                Learn how Secure Shell (SSH) enables secure remote
+                communication between computers through an easy
+                interactive demonstration.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#setup" class="primary-btn">Start Tutorial</a>
+                <a href="#ssh" class="secondary-btn">Learn SSH</a>
+            </div>
+
+        </div>
+
+        <div class="terminal">
+            <div class="terminal-top">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span>terminal</span>
+            </div>
+
+            <div class="terminal-body">
+                <p><span class="green-text">user@computer</span>:~$ ssh user@server</p>
+                <p>Connecting to remote server...</p>
+                <p class="success">✓ Secure connection established</p>
+                <p><span class="green-text">user@server</span>:~$</p>
+                <span class="cursor">█</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- WHAT IS SSH -->
+    <section class="section" id="ssh">
+
+        <div class="section-heading">
+            <span>01</span>
+            <h2>What is SSH?</h2>
+        </div>
+
+        <p class="intro">
+            SSH (Secure Shell) is a network protocol used to securely
+            connect to and manage a remote computer over a network.
+        </p>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <div class="icon">🔐</div>
+                <h3>Secure Communication</h3>
+                <p>
+                    SSH encrypts communication between the client
+                    and server to protect information during transfer.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">💻</div>
+                <h3>Remote Access</h3>
+                <p>
+                    A user can access a computer remotely through
+                    an authenticated SSH connection.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">🔑</div>
+                <h3>Authentication</h3>
+                <p>
+                    SSH supports password and cryptographic key-based
+                    authentication methods.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HOW SSH WORKS -->
+    <section class="section dark-section">
+
+        <div class="section-heading">
+            <span>02</span>
+            <h2>How SSH Works</h2>
+        </div>
+
+        <div class="flow">
+
+            <div class="flow-card">
+                <strong>01</strong>
+                <h3>Client</h3>
+                <p>Your computer starts the SSH connection.</p>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-card">
+                <strong>02</strong>
+                <h3>Authentication</h3>
+                <p>The server verifies the user's identity.</p>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-card">
+                <strong>03</strong>
+                <h3>Encryption</h3>
+                <p>A secure encrypted communication channel is created.</p>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-card">
+                <strong>04</strong>
+                <h3>Remote Shell</h3>
+                <p>The authenticated user can interact with the remote system.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SETUP -->
+    <section class="section" id="setup">
+
+        <div class="section-heading">
+            <span>03</span>
+            <h2>SSH Setup Tutorial</h2>
+        </div>
+
+        <p class="intro">
+            The following steps demonstrate a basic SSH setup for
+            systems that you own or are authorized to administer.
+        </p>
+
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+
+                <div>
+                    <h3>Install an SSH Server</h3>
+
+                    <p>
+                        On a Linux system, an SSH server package such
+                        as OpenSSH Server can be installed.
+                    </p>
+
+                    <div class="code-box">
+                        <button onclick="copyCode(this)">Copy</button>
+                        <code>sudo apt install openssh-server</code>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">2</div>
+
+                <div>
+                    <h3>Check SSH Service</h3>
+
+                    <p>
+                        Verify that the SSH service is running on
+                        the system.
+                    </p>
+
+                    <div class="code-box">
+                        <button onclick="copyCode(this)">Copy</button>
+                        <code>sudo systemctl status ssh</code>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">3</div>
+
+                <div>
+                    <h3>Connect From a Client</h3>
+
+                    <p>
+                        From an authorized client computer, use the
+                        SSH command with the server address.
+                    </p>
+
+                    <div class="code-box">
+                        <button onclick="copyCode(this)">Copy</button>
+                        <code>ssh username@server-ip</code>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">4</div>
+
+                <div>
+                    <h3>Authenticate</h3>
+
+                    <p>
+                        Provide the required authentication details
+                        when prompted by your own SSH server.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMMANDS -->
+    <section class="section command-section" id="commands">
+
+        <div class="section-heading">
+            <span>04</span>
+            <h2>Useful SSH Commands</h2>
+        </div>
+
+        <div class="command-table">
+
+            <div class="command-row heading">
+                <span>Command</span>
+                <span>Purpose</span>
+            </div>
+
+            <div class="command-row">
+                <code>ssh user@host</code>
+                <span>Connect to an authorized remote host</span>
+            </div>
+
+            <div class="command-row">
+                <code>ssh -V</code>
+                <span>Display the installed SSH client version</span>
+            </div>
+
+            <div class="command-row">
+                <code>exit</code>
+                <span>Close the current remote shell session</span>
+            </div>
+
+            <div class="command-row">
+                <code>systemctl status ssh</code>
+                <span>Check SSH service status on Linux</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERACTIVE DEMO -->
+    <section class="section demo-section">
+
+        <div class="section-heading">
+            <span>05</span>
+            <h2>SSH Connection Simulator</h2>
+        </div>
+
+        <p class="intro">
+            This is a safe visual simulation. It does not connect to
+            or access any real remote computer.
+        </p>
+
+        <div class="simulator">
+
+            <div class="sim-input">
+
+                <label>Username</label>
+                <input type="text" id="username" placeholder="student">
+
+                <label>Server Address</label>
+                <input type="text" id="server" placeholder="192.168.1.10">
+
+                <button onclick="simulateSSH()">
+                    Connect
+                </button>
+
+            </div>
+
+            <div class="sim-terminal" id="simTerminal">
+                <p>SSH Connection Simulator</p>
+                <p>Waiting for connection...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECURITY -->
+    <section class="section security-section" id="security">
+
+        <div class="section-heading">
+            <span>06</span>
+            <h2>SSH Security Best Practices</h2>
+        </div>
+
+        <div class="security-grid">
+
+            <div class="security-card">
+                <span>✓</span>
+                <h3>Use Strong Authentication</h3>
+                <p>
+                    Prefer strong passwords or SSH keys where appropriate.
+                </p>
+            </div>
+
+            <div class="security-card">
+                <span>✓</span>
+                <h3>Keep Software Updated</h3>
+                <p>
+                    Regular updates help maintain security and stability.
+                </p>
+            </div>
+
+            <div class="security-card">
+                <span>✓</span>
+                <h3>Restrict Access</h3>
+                <p>
+                    Allow remote access only to users and systems that
+                    are authorized.
+                </p>
+            </div>
+
+            <div class="security-card">
+                <span>✓</span>
+                <h3>Monitor Login Activity</h3>
+                <p>
+                    Review authentication logs for unexpected activity.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUIZ -->
+    <section class="section quiz-section">
+
+        <div class="section-heading">
+            <span>07</span>
+            <h2>Quick Knowledge Check</h2>
+        </div>
+
+        <div class="quiz-box">
+
+            <h3>
+                What does SSH primarily provide?
+            </h3>
+
+            <button onclick="checkAnswer(this, false)">
+                A. Unencrypted file storage
+            </button>
+
+            <button onclick="checkAnswer(this, true)">
+                B. Secure remote communication
+            </button>
+
+            <button onclick="checkAnswer(this, false)">
+                C. Faster internet speed
+            </button>
+
+            <button onclick="checkAnswer(this, false)">
+                D. Automatic Wi-Fi connection
+            </button>
+
+            <p id="quizResult"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Remote Login & SSH Setup Guide</h2>
+
+        <p>
+            Educational Experimental Proof of Concept • TRL 3
+        </p>
+
+        <p class="footer-name">
+            Project by Mukesh
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
